@@ -1,6 +1,6 @@
 {
   "id": "netease-sync",
-  "name": "网易云音乐同步",
+  "name": "NetEase + Discogs Sync",
   "version": "0.1.0",
   "minAppVersion": "1.4.0",
   "description": "Sync NetEase Cloud Music and Discogs collections into notes with metadata, lyrics and tracklists, deduplicated by ID.",
