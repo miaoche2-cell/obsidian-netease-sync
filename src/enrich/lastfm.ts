@@ -53,8 +53,11 @@ async function fetchArtistTags(artist: string, apiKey: string): Promise<string[]
       throw: false,
     });
     if (res.status !== 200) return [];
-    const tags = res.json?.toptags?.tag ?? [];
-    return tags.map((t: { name: string }) => t.name.trim().toLowerCase());
+    const data = res.json as {
+      toptags?: { tag?: { name: string }[] };
+    };
+    const tags = data?.toptags?.tag ?? [];
+    return tags.map((t) => t.name.trim().toLowerCase());
   } catch {
     return [];
   }

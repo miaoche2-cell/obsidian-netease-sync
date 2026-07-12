@@ -46,8 +46,8 @@ export default class NeteaseSyncPlugin extends Plugin {
     });
   }
 
-  async onunload(): Promise<void> {
-    await this.flushEnrichCache();
+  onunload(): void {
+    void this.flushEnrichCache();
   }
 
   // ---- 公共同步入口 ----

@@ -17,7 +17,10 @@ export async function lookupSongAlias(songId: string): Promise<string[]> {
       throw: false,
     });
     if (res.status !== 200) return result;
-    const songs = res.json?.songs ?? [];
+    const data = res.json as {
+      songs?: { alias?: string[]; transName?: string }[];
+    };
+    const songs = data?.songs ?? [];
     if (songs.length > 0) {
       const s = songs[0];
       for (const a of s.alias ?? []) {

@@ -47,10 +47,9 @@ export class MusicSyncSettingTab extends PluginSettingTab {
   display(): void {
     const { containerEl } = this;
     containerEl.empty();
-    containerEl.createEl("h2", { text: "网易云音乐同步" });
 
     // ---- 路径 ----
-    containerEl.createEl("h3", { text: "路径" });
+    new Setting(containerEl).setName("路径").setHeading();
 
     new Setting(containerEl)
       .setName("缓存目录")
@@ -88,14 +87,14 @@ export class MusicSyncSettingTab extends PluginSettingTab {
             this.plugin.settings.templatePath = v.trim();
             await this.plugin.saveSettings();
           });
-        new MdFileSuggest(this.app, t.inputEl, async (path) => {
+        new MdFileSuggest(this.app, t.inputEl, (path) => {
           this.plugin.settings.templatePath = path;
-          await this.plugin.saveSettings();
+          void this.plugin.saveSettings();
         });
       });
 
     // ---- API ----
-    containerEl.createEl("h3", { text: "API" });
+    new Setting(containerEl).setName("API").setHeading();
 
     new Setting(containerEl)
       .setName("Last.fm API Key")
@@ -129,7 +128,9 @@ export class MusicSyncSettingTab extends PluginSettingTab {
       });
 
     // ---- Discogs 路径(第二阶段) ----
-    containerEl.createEl("h3", { text: "Discogs(第二阶段,当前未启用)" });
+    new Setting(containerEl)
+      .setName("Discogs(第二阶段,当前未启用)")
+      .setHeading();
 
     new Setting(containerEl)
       .setName("Discogs 输出目录")
@@ -154,14 +155,14 @@ export class MusicSyncSettingTab extends PluginSettingTab {
             this.plugin.settings.discogsTemplatePath = v.trim();
             await this.plugin.saveSettings();
           });
-        new MdFileSuggest(this.app, t.inputEl, async (path) => {
+        new MdFileSuggest(this.app, t.inputEl, (path) => {
           this.plugin.settings.discogsTemplatePath = path;
-          await this.plugin.saveSettings();
+          void this.plugin.saveSettings();
         });
       });
 
     // ---- 同步选项 ----
-    containerEl.createEl("h3", { text: "同步选项" });
+    new Setting(containerEl).setName("同步选项").setHeading();
 
     new Setting(containerEl)
       .setName("去重")
@@ -192,7 +193,6 @@ export class MusicSyncSettingTab extends PluginSettingTab {
         sl
           .setLimits(0, 2000, 100)
           .setValue(this.plugin.settings.requestDelayMs)
-          .setDynamicTooltip()
           .onChange(async (v) => {
             this.plugin.settings.requestDelayMs = v;
             await this.plugin.saveSettings();
@@ -205,7 +205,6 @@ export class MusicSyncSettingTab extends PluginSettingTab {
         sl
           .setLimits(1, 10, 1)
           .setValue(this.plugin.settings.genreLimit)
-          .setDynamicTooltip()
           .onChange(async (v) => {
             this.plugin.settings.genreLimit = v;
             await this.plugin.saveSettings();
@@ -238,7 +237,7 @@ export class MusicSyncSettingTab extends PluginSettingTab {
       );
 
     // ---- 操作 ----
-    containerEl.createEl("h3", { text: "操作" });
+    new Setting(containerEl).setName("操作").setHeading();
 
     new Setting(containerEl)
       .setName("立即同步")

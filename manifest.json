@@ -2,7 +2,7 @@
   "id": "netease-sync",
   "name": "NetEase + Discogs Sync",
   "version": "0.1.0",
-  "minAppVersion": "1.4.0",
+  "minAppVersion": "1.5.7",
   "description": "Sync NetEase Cloud Music and Discogs collections into notes with metadata, lyrics and tracklists, deduplicated by ID.",
   "author": "meowphy & Fable",
   "isDesktopOnly": true

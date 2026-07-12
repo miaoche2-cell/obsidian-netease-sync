@@ -17,7 +17,9 @@ export function buildExistingIdMap(
     if (outputDir && !(f.path === outputDir || f.path.startsWith(prefix))) {
       continue;
     }
-    const fm = app.metadataCache.getFileCache(f)?.frontmatter;
+    const fm = app.metadataCache.getFileCache(f)?.frontmatter as
+      | Record<string, unknown>
+      | undefined;
     if (!fm) continue;
     for (const key of idFields) {
       const v = fm[key];

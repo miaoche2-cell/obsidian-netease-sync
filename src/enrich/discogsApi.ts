@@ -154,7 +154,7 @@ export async function fetchCollection(
     }
     page++;
     if (page <= pages && requestDelayMs > 0) {
-      await new Promise((r) => setTimeout(r, requestDelayMs));
+      await new Promise((r) => window.setTimeout(r, requestDelayMs));
     }
   } while (page <= pages);
   return out;

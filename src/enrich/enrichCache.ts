@@ -23,7 +23,7 @@ export class EnrichCache {
 
   getArtist(artist: string): ArtistEntry | undefined {
     const v = this.data[artist];
-    if (v && !Array.isArray(v)) return v as ArtistEntry;
+    if (v && !Array.isArray(v)) return v;
     return undefined;
   }
 

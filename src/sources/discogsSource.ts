@@ -36,7 +36,7 @@ export class DiscogsSource implements MusicSource {
         // 单张详情失败不影响整体
       }
       if (this.requestDelayMs > 0 && i < tracks.length) {
-        await new Promise((r) => setTimeout(r, this.requestDelayMs));
+        await new Promise((r) => window.setTimeout(r, this.requestDelayMs));
       }
     }
     return tracks;

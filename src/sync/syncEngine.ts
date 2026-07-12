@@ -17,7 +17,7 @@ import {
 import { noteFileName } from "../util/filename";
 
 function sleep(ms: number): Promise<void> {
-  return new Promise((r) => setTimeout(r, ms));
+  return new Promise((r) => window.setTimeout(r, ms));
 }
 
 export interface SyncHooks {
@@ -144,7 +144,7 @@ export class SyncEngine {
             await this.writeNote(outDir, fname, content);
             report.created++;
           }
-        } catch (e) {
+        } catch {
           report.errors++;
         }
 
@@ -261,11 +261,14 @@ export class SyncEngine {
     file: TFile,
     fields: Record<string, unknown>
   ): Promise<void> {
-    await this.app.fileManager.processFrontMatter(file, (fm) => {
-      for (const [k, v] of Object.entries(fields)) {
-        fm[k] = v;
+    await this.app.fileManager.processFrontMatter(
+      file,
+      (fm: Record<string, unknown>) => {
+        for (const [k, v] of Object.entries(fields)) {
+          fm[k] = v;
+        }
       }
-    });
+    );
   }
 }
 
