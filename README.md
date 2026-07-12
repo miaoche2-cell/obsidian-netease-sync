@@ -4,6 +4,27 @@ kisskiss
 只有中文，因为外国人不用网易云。我的思路是：数字歌曲由网易云管理（用qq搜狗的同样可以使用musiclyricapp。只不过可能有点不同，要么自己修改，要么把歌曲批量导入网易云的一个歌单）。实体收藏使用discogs。两条路走，对我而言目前足够。
 不懂的地方可以把此文档交给ai看。
 
+---
+
+## English summary
+
+> The full documentation below is in Chinese, because this plugin is built around **NetEase Cloud Music** (a Chinese streaming service). If you don't use NetEase, the Discogs half still works standalone. This summary is for reviewers and non-Chinese readers.
+
+**Music Sync for Obsidian** turns the songs you've listened to and the physical records you own into notes — one note per song / one note per record. **Metadata, lyrics and tracklists only; no audio is downloaded.**
+
+Two sources, one engine:
+
+- **NetEase Cloud Music** — reads the local cache of [MusicLyricApp](https://github.com/jitwxs/163MusicLyrics) (metadata + timestamped lyrics); genre/region come from [Last.fm](https://www.last.fm/api); translated titles from NetEase's official endpoint.
+- **Discogs** — uses the official API + a personal token to pull your entire collection (label / catalog no. / format / tracklist / country / community stats / videos, and more).
+
+Notes are rendered from a swappable `.md` template and deduplicated by ID (`netease_id` / `discogs_release_id`). Covers can stay as online URLs or be downloaded locally. A live status panel shows progress and can be stopped anytime.
+
+**Desktop only** (NetEase sync reads a local cache directory outside the vault). Your Last.fm key / Discogs token stay in local `data.json` — never written into notes, never shipped. The plugin uploads nothing; network calls are limited to Last.fm, NetEase title lookup, and Discogs.
+
+See the [placeholders](#自定义模板), [data sources](#数据来源每个字段从哪来) and [privacy](#隐私与安全) sections below (Chinese) for full detail.
+
+---
+
 # 音乐藏品同步 (Music Sync for Obsidian)
 
 把你听过的歌和收藏的实体唱片，以「一歌一笔记 / 一张唱片一笔记」的形式同步进 Obsidian —— **只要元数据、歌词、曲目，不下载音频**。
