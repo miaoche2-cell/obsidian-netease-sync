@@ -1,0 +1,64 @@
+/* 网易云音乐同步插件样式 */
+
+.netease-sync-status .ns-phase {
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--text-accent);
+}
+
+.netease-sync-status .ns-bar {
+  width: 100%;
+  height: 12px;
+  background: var(--background-modifier-border);
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.netease-sync-status .ns-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--interactive-accent);
+  transition: width 0.2s ease;
+}
+
+.netease-sync-status .ns-bar-fill.ns-done {
+  background: var(--color-green, #3fb950);
+}
+
+.netease-sync-status .ns-bar-fill.ns-cancelled {
+  background: var(--color-orange, #d29922);
+}
+
+.netease-sync-status .ns-count {
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 4px;
+}
+
+.netease-sync-status .ns-current {
+  color: var(--text-muted);
+  font-size: 0.9em;
+  min-height: 1.2em;
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.netease-sync-status .ns-stat {
+  color: var(--text-muted);
+  font-size: 0.85em;
+  margin-bottom: 12px;
+}
+
+.netease-sync-status .ns-btn-row {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* 模板文件搜索建议里的路径小字 */
+.ns-suggest-path {
+  display: block;
+  color: var(--text-muted);
+  font-size: 0.8em;
+}

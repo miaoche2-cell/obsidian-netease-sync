@@ -1,0 +1,9 @@
+{
+  "id": "netease-sync",
+  "name": "网易云音乐同步",
+  "version": "0.1.0",
+  "minAppVersion": "1.4.0",
+  "description": "从 MusicLyricApp 缓存同步网易云音乐到 Obsidian 笔记(元数据+歌词+Last.fm流派),按 netease_id 去重。",
+  "author": "meowphy & Fable",
+  "isDesktopOnly": true
+}
