@@ -25,7 +25,7 @@ See the [placeholders](#自定义模板), [data sources](#数据来源每个字�
 
 ---
 
-# 音乐藏品同步 (Music Sync for Obsidian)
+# NetEase + Discogs Sync
 
 把你听过的歌和收藏的实体唱片，以「一歌一笔记 / 一张唱片一笔记」的形式同步进 Obsidian —— **只要元数据、歌词、曲目，不下载音频**。
 
